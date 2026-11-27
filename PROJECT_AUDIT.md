@@ -37,7 +37,7 @@
 | Automated tests | PASS | Current `pytest -v`: 5 passed. Warnings are pytest cache write denial under `D:\HCL_Project` and an AnyIO deprecation warning; neither changes the test result. |
 | Demo video | PASS | `media/customer_rfm_project_walkthrough.mp4` exists (3,148,689 bytes), opens at 12 fps and 27.33 seconds, and shows all six slides. |
 | Secret/cache hygiene | PASS | No credentials found in tracked source; `.gitignore` excludes `.env`, Python/pytest caches, virtual environments, and loader logs. Dataset and derived outputs are retained. |
-| GitHub upload and remote verification | PARTIALLY COMPLETED | Existing publication is verified; this task’s Oracle report and Power BI preparation changes still need a normal commit and push. |
+| GitHub upload and remote verification | PASS | Task changes were pushed without force; GitHub API returned the Oracle report, updated Power BI specification, and audit from main. The original remote README commit remains in history. |
 
 
 ## Current task acceptance
@@ -56,7 +56,7 @@
 | Three views verified | NOT EXECUTED | Views were not compiled or queried in Oracle. |
 | Oracle/Python reconciliation | NOT EXECUTED | Python reference results exist; no Oracle results exist. |
 | Final tests | PASS | pytest -v returned 5 passed with 2 environment warnings; reference customer and revenue measures reconcile to the Python exports. |
-| GitHub updated | PARTIALLY COMPLETED | Existing project publication is current; this task’s reviewed changes are awaiting commit and push. |
+| GitHub updated | PASS | Commit 8cd88f1 was pushed and the Oracle report, Power BI design, and current acceptance table were fetched from remote main. |
 
 
 ## Verified dataset metrics
@@ -77,4 +77,4 @@
 - Oracle execution was not possible: client commands and connection settings were absent and the local listener probe failed. Windows service/package inventory was restricted. See `documentation/oracle_execution_report.md`.
 - Power BI Desktop was not found at standard executable paths. The project has dashboard design and DAX references but no genuine PBIX.
 - The existing monthly export has no historical customer-status-by-month rows, so it cannot support a true monthly inactivity trend without deriving that dataset.
-- The previously published GitHub history remains intact; this task’s final documentation changes are pending publication.
+- The task-specific Power BI/Oracle documentation was pushed to GitHub main; the original remote README commit remains in merge history.
