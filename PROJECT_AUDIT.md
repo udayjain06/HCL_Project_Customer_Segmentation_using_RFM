@@ -35,7 +35,7 @@
 | Automated tests | PASS | Current `pytest -v`: 5 passed. Warnings are pytest cache write denial under `D:\HCL_Project` and an AnyIO deprecation warning; neither changes the test result. |
 | Demo video | PASS | `media/customer_rfm_project_walkthrough.mp4` exists (3,148,689 bytes), opens at 12 fps and 27.33 seconds, and shows all six slides. |
 | Secret/cache hygiene | PASS | No credentials found in tracked source; `.gitignore` excludes `.env`, Python/pytest caches, virtual environments, and loader logs. Dataset and derived outputs are retained. |
-| GitHub upload and remote verification | NOT EXECUTED | Remote `origin/main` was fetched and inspected (`4b59999`, initial README only). Local main (`23efa18`) is preserved by backup ref `backup/pre-publish-main-23efa18`; safe merge and push remain to be completed. |
+| GitHub upload and remote verification | PASS | Published to main without force-pushing; GitHub returned the README, Oracle views, and demo video, and the original remote README commit remains in merge history. |
 
 ## Verified dataset metrics
 
@@ -54,4 +54,4 @@
 
 - Oracle SQL is reviewed but not executed because Oracle Database and SQL*Plus/SQLcl are not installed.
 - Power BI preparation is complete; actual report assembly and DAX interaction validation require Power BI Desktop.
-- GitHub publication is still pending until local work is merged with fetched `origin/main`, committed, pushed without force, and verified remotely.
+- GitHub publication was verified on main; the original remote README commit is preserved in merge history.
