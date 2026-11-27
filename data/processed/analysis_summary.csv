@@ -1,0 +1,35 @@
+Section,Metric,Value,Unit,Notes
+Overview,Snapshot Date,2011-12-09,date,Maximum valid InvoiceDate used as reference
+Overview,Total Cleaned Transactions,392692,rows,Valid positive purchase line items
+Overview,Total Orders,18532,invoices,Distinct InvoiceNo in cleaned dataset
+Customers,Total Customers,4338,customers,Distinct valid CustomerIDs
+Customers,Active Customers (< 60 days),2376,customers,Customers with Recency < 60 days
+Customers,At-Risk Customers (60-90 days),513,customers,Customers with 60 <= Recency <= 90 days
+Customers,Inactive Customers (> 90 days),1449,customers,Customers with Recency > 90 days (churn proxy)
+Retention & Churn,Retention Rate (Active %),54.77,percent,Active Customers / Total Customers * 100
+Retention & Churn,At-Risk Rate (%),11.83,percent,At-Risk Customers / Total Customers * 100
+Retention & Churn,Inactivity-Based Churn Rate (%),33.4,percent,Inactive Customers (>90d) / Total Customers * 100
+Retention & Churn,Non-Churned Customer Rate (%),66.6,percent,(Active + At-Risk) / Total Customers * 100
+Retention & Churn,Repeat Purchase Customers,2845,customers,Customers with Frequency >= 2 distinct invoices
+Retention & Churn,Repeat Purchase Rate (%),65.58,percent,Repeat Purchase Customers / Total Customers * 100
+Revenue,Total Revenue,8887208.89,GBP,Sum of Quantity * UnitPrice in cleaned transactions
+Revenue,Average Revenue Per Customer,2048.69,GBP,Total Revenue / Total Customers
+Revenue,Active Customer Revenue,7315204.23,GBP,Revenue from Active customers
+Revenue,At-Risk Customer Revenue,539462.37,GBP,Revenue from At-Risk customers
+Revenue,Inactive Customer Revenue,1032542.29,GBP,Historical revenue from Inactive (>90d) customers
+Revenue,Inactive Revenue Share (%),11.62,percent,Inactive Customer Revenue / Total Revenue * 100
+Segment Customers,Champions - Customer Count,1087,customers,25.06% of customer base
+Segment Revenue,Champions - Revenue,5836780.97,GBP,65.68% of total revenue
+Segment Revenue Share,Champions - Revenue Share (%),65.68,percent,Revenue contribution from Champions
+Segment Customers,Loyal Customers - Customer Count,858,customers,19.78% of customer base
+Segment Revenue,Loyal Customers - Revenue,1406881.38,GBP,15.83% of total revenue
+Segment Revenue Share,Loyal Customers - Revenue Share (%),15.83,percent,Revenue contribution from Loyal Customers
+Segment Customers,Potential Loyalists - Customer Count,658,customers,15.17% of customer base
+Segment Revenue,Potential Loyalists - Revenue,299834.9,GBP,3.37% of total revenue
+Segment Revenue Share,Potential Loyalists - Revenue Share (%),3.37,percent,Revenue contribution from Potential Loyalists
+Segment Customers,At-Risk Customers - Customer Count,1067,customers,24.6% of customer base
+Segment Revenue,At-Risk Customers - Revenue,1026796.34,GBP,11.55% of total revenue
+Segment Revenue Share,At-Risk Customers - Revenue Share (%),11.55,percent,Revenue contribution from At-Risk Customers
+Segment Customers,Hibernating Customers - Customer Count,668,customers,15.4% of customer base
+Segment Revenue,Hibernating Customers - Revenue,316915.3,GBP,3.57% of total revenue
+Segment Revenue Share,Hibernating Customers - Revenue Share (%),3.57,percent,Revenue contribution from Hibernating Customers

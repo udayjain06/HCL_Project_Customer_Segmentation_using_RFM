@@ -1,0 +1,66 @@
+{
+  "name": "Customer Retention & Churn Intelligence Theme",
+  "dataColors": [
+    "#1E4E79",
+    "#2F855A",
+    "#D69E2E",
+    "#C53030",
+    "#4A5568",
+    "#3182CE",
+    "#805AD5",
+    "#DD6B20"
+  ],
+  "background": "#F7FAFC",
+  "foreground": "#1A202C",
+  "tableAccent": "#1E4E79",
+  "good": "#2F855A",
+  "neutral": "#D69E2E",
+  "bad": "#C53030",
+  "maximum": "#1E4E79",
+  "center": "#D69E2E",
+  "minimum": "#C53030",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#1A202C" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#1E4E79" } },
+            "fontSize": 24,
+            "fontFamily": "Segoe UI Bold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#4A5568" } },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}

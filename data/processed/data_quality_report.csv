@@ -1,0 +1,11 @@
+Metric,Category,Raw_Anomaly_Count,Sequential_Rows_Removed,Percent_of_Raw,Action_Taken,Notes
+Total Raw Records,Dataset Overview,541909,0,100.0,Loaded raw file,Initial record count before cleaning filters
+Exact Duplicate Transactions,Duplicates,5268,5268,0.97,Drop exact duplicates (keep first),Prevents double-counting identical line items in revenue and quantity
+Invalid or Missing InvoiceDate,Date Validity,0,0,0.0,Remove invalid dates,Required for time-series trends and RFM Recency calculation
+Missing or Invalid CustomerID,Customer Identity,135080,135037,24.93,Exclude unattributed transactions,Customer-level RFM and churn require a valid positive integer CustomerID
+Cancellation Invoices (Prefix 'C'),Cancellations,9288,8872,1.71,Exclude cancellation invoices,Excluded from completed purchase revenue and frequency; tracked in audit
+Non-Positive Quantity (<= 0),Quantity Validity,10624,0,1.96,Exclude non-positive quantities,Ensures only positive purchase quantities enter completed sales
+Invalid or Non-Positive UnitPrice (<= 0),Price Validity,2517,40,0.46,Exclude non-positive prices,"Removes free samples, price adjustments, and bad-debt write-offs"
+Missing Product Description (Raw / Imputed in Clean),Completeness,1454,0,0.27,Imputed 0 remaining blanks as 'UNKNOWN PRODUCT',Most raw blank descriptions occurred on zero-price/unattributed rows
+Missing Country (Raw / Imputed in Clean),Completeness,0,0,0.0,Imputed 0 remaining blanks as 'Unspecified',Preserves geographic consistency for Power BI and SQL filtering
+Final Cleaned Completed Transactions,Dataset Overview,392692,0,72.46,"Retained for RFM, Churn, SQL, and Power BI","Valid CustomerID, positive Quantity & UnitPrice, valid Date, non-cancelled, deduplicated"

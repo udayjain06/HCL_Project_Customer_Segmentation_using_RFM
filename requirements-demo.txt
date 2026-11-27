@@ -1,0 +1,2 @@
+# Optional dependency for regenerating media/customer_rfm_project_walkthrough.mp4
+opencv-python-headless>=4.8.0
