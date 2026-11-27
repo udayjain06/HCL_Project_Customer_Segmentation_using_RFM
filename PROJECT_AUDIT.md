@@ -26,7 +26,7 @@
 | Oracle live execution and result reconciliation | NOT EXECUTED | No Oracle CLI/configuration or local listener was available; `documentation/oracle_execution_report.md` records the checks and limits. |
 | Oracle execution report | PASS | `documentation/oracle_execution_report.md` records NOT EXECUTED status, environment evidence, Python reference values, and exact next steps without inventing load results. |
 | Power BI DAX measures | PARTIALLY COMPLETED | Measures and Python comparison targets are documented in `powerbi/dax_measures.md`; DAX has not been evaluated in Desktop. |
-| Power BI Desktop availability | FAIL | `PBIDesktop.exe` was not found on PATH or in standard install paths; Store-app inventory was inaccessible in the managed environment. |
+| Power BI Desktop availability | PARTIALLY COMPLETED | `PBIDesktop.exe` was not found on PATH or in common install paths; Store-app inventory was denied, so package presence could not be fully confirmed. |
 | Actual three-page PBIX report | NOT EXECUTED | No `.pbix` exists in the project and Desktop was unavailable; no fake report was created. |
 | Dashboard slicers and cross-filtering | PARTIALLY COMPLETED | Month, Country and Customer Segment model/slicer design is documented; interactions are not executable until a PBIX exists. |
 | Dashboard drill-down and drill-through | PARTIALLY COMPLETED | Hierarchy and drill-through setup steps are documented; Desktop interaction is not executed. |
@@ -44,7 +44,7 @@
 
 | Task | Status | Evidence |
 |---|---|---|
-| Power BI Desktop available | FAIL | Executable lookup and standard install-path checks found no Desktop; Store-app inventory was inaccessible. |
+| Power BI Desktop available | PARTIALLY COMPLETED | Executable lookup and common install-path checks found no Desktop; Store-app inventory was denied, so availability could not be fully confirmed. |
 | Genuine PBIX created | NOT EXECUTED | No PBIX exists; the required authoring application is unavailable. |
 | Three dashboard pages | NOT EXECUTED | Existing design is a specification, not a Desktop report. |
 | KPI calculations validated | PARTIALLY COMPLETED | DAX measures and Python targets are documented; measures were not evaluated in Desktop. |
@@ -75,6 +75,6 @@
 ## Environment limits
 
 - Oracle execution was not possible: client commands and connection settings were absent and the local listener probe failed. Windows service/package inventory was restricted. See `documentation/oracle_execution_report.md`.
-- Power BI Desktop was not found at standard executable paths. The project has dashboard design and DAX references but no genuine PBIX.
+- No Power BI Desktop executable was found on PATH or at standard locations; Store-app inventory was restricted. The project has dashboard design and DAX references but no genuine PBIX.
 - The existing monthly export has no historical customer-status-by-month rows, so it cannot support a true monthly inactivity trend without deriving that dataset.
 - The task-specific Power BI/Oracle documentation was pushed to GitHub main; the original remote README commit remains in merge history.

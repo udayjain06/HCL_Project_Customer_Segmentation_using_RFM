@@ -1,6 +1,6 @@
 # Power BI Desktop Setup Guide
 
-> **Environment Note:** Power BI Desktop was not installed on the build machine, so a `.pbix` binary file was not generated or fabricated. Follow these steps in Microsoft Power BI Desktop (Windows) to assemble the 3-page dashboard directly from the validated CSV exports.
+> **Environment Note (2026-11-27):** No Power BI Desktop executable was found on PATH or in common install locations; Store-app inventory was denied in the managed environment, so installation could not be fully confirmed. No `.pbix` was generated or fabricated. Use these steps in Power BI Desktop (Windows) to assemble the dashboard from the validated CSV exports.
 
 ---
 

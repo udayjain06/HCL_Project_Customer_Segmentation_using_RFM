@@ -182,7 +182,7 @@ The Oracle 12c+ package contains table DDL, SQL*Loader controls, analytical view
 
 ### Power BI
 
-The three-page report design, DAX measures, theme, month-grain model, slicer setup, and drill-through instructions are documented under [`powerbi/`](powerbi/setup_guide.md). Power BI Desktop is unavailable in this environment; no PBIX is included or claimed as complete. Follow the setup guide to build `powerbi/Customer_Segmentation_RFM.pbix` in Desktop.
+The three-page report design, DAX measures, theme, month-grain model, slicer setup, and drill-through instructions are documented under [`powerbi/`](powerbi/setup_guide.md). Power BI Desktop could not be accessed in this environment: no executable was found on PATH or in common install locations, and Store-app inventory was denied. No PBIX is included or claimed as complete. Follow the setup guide to build `powerbi/Customer_Segmentation_RFM.pbix` in Desktop.
 
 ### Tests and verification
 
@@ -201,6 +201,6 @@ The independent 20-customer RFM check is in [`documentation/customer_hand_check.
 ## Oracle SQL & Power BI Notes
 
 - **Oracle SQL:** `sql/` contains Oracle DDL, three analytical views, twelve queries, and SQL*Loader controls. Load order and reconciliation targets are in `sql/load_data.md`. Oracle Database and SQL*Plus/SQL*Loader are unavailable here, so execution is not performed.
-- **Power BI:** Power BI Desktop is unavailable here, so this project does not include a `.pbix` file. The CSV exports, model diagram, DAX measures, theme, dashboard design, and setup guide are ready for assembly in Desktop.
+- **Power BI:** Power BI Desktop could not be accessed here (executable lookup found none and Store-app inventory was denied), so this project does not include a `.pbix` file. The CSV exports, model diagram, DAX measures, theme, dashboard design, and setup guide are ready for assembly in Desktop.
 - **Project walkthrough:** `media/customer_rfm_project_walkthrough.mp4` is a silent video overview of the real pipeline outputs and recommendations. Rebuild it with `pip install -r requirements-demo.txt` followed by `python tools/create_demo_video.py`.
 - **GitHub:** Published at https://github.com/udayjain06/HCL_Project_Customer_Segmentation_using_RFM on main; the original repository README commit is preserved.
