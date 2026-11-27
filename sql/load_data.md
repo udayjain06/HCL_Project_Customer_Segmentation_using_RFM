@@ -1,6 +1,6 @@
 # Load the CSV Exports into Oracle
 
-These SQL*Loader control files map the three generated CSV exports to the Oracle 12c+ tables in `schema.sql`. They skip the header row, preserve quoted CSV fields, and load rows in foreign-key order.
+These SQL*Loader control files map the three generated CSV exports to the Oracle 12c+ tables in `schema.sql`. They skip the header row, preserve quoted CSV fields, and load rows in foreign-key order. `analytics_views.sql` adds customer, segment, and monthly sales views after the tables exist.
 
 ## Prerequisites
 
@@ -16,9 +16,14 @@ sqlplus username@//hostname:1521/service_name @sql/schema.sql
 sqlldr username@//hostname:1521/service_name control=sql/customer_rfm.ctl log=customer_rfm_load.log
 sqlldr username@//hostname:1521/service_name control=sql/customer_segments.ctl log=customer_segments_load.log
 sqlldr username@//hostname:1521/service_name control=sql/customer_transactions.ctl log=customer_transactions_load.log
+sqlplus username@//hostname:1521/service_name @sql/analytics_views.sql
 ```
 
 Oracle prompts for the password. Do not put credentials in the control files or command history. The controls use `APPEND`; clear the three target tables in child-to-parent order before a full reload (`CUSTOMER_TRANSACTIONS`, `CUSTOMER_SEGMENTS`, `CUSTOMER_RFM`). The DDL is intended for a clean schema; the optional drop statements at its top are commented out.
+
+## Analytical views
+
+`analytics_views.sql` creates `VW_RFM_CUSTOMER_360`, `VW_RFM_SEGMENT_SUMMARY`, and `VW_MONTHLY_SALES_SUMMARY`. Query them after creation to inspect the joined RFM snapshot, segment contribution, and monthly sales.
 
 ## Reconcile the load
 

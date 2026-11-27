@@ -38,6 +38,9 @@ python churn_analysis.py
    SELECTCOLUMNS(
        GENERATESERIES(0, 12, 1),
        "MonthStartDate", EOMONTH(StartMonth, [Value] - 1) + 1,
+       "Year", YEAR(EOMONTH(StartMonth, [Value] - 1) + 1),
+       "Quarter", "Q" & QUARTER(EOMONTH(StartMonth, [Value] - 1) + 1),
+       "MonthNumber", MONTH(EOMONTH(StartMonth, [Value] - 1) + 1),
        "YearMonth", FORMAT(EOMONTH(StartMonth, [Value] - 1) + 1, "YYYY-MM"),
        "MonthLabel", FORMAT(EOMONTH(StartMonth, [Value] - 1) + 1, "MMM YYYY")
    )
@@ -71,6 +74,15 @@ Follow `powerbi/dashboard_design.md` to build:
 3. **Churn Intelligence**
 
 Add the three global slicers (`DimMonth[MonthStartDate]`, `customer_segments[Country]`, `customer_segments[CustomerSegment]`) on Page 1, then open **View → Sync slicers** to sync them across all 3 pages. Country and segment slicers do not filter the pre-aggregated `monthly_customer_analysis` table because it contains no country or segment fields.
+
+---
+
+## Drill-through and drill-down
+
+1. In `DimMonth`, sort `MonthLabel` by `MonthStartDate` and create the hierarchy `Year > Quarter > MonthLabel`. Use it on the monthly trend to let viewers drill from year to quarter to month.
+2. On the **Customer Segmentation** page, add `customer_segments[CustomerSegment]` to the page's Drill-through filters. From the Executive Overview segment chart, right-click a segment and drill through to the filtered customer detail.
+3. On the **Churn Intelligence** page, add `customer_segments[CustomerID]` as a Drill-through field. From a customer row on the segmentation page, right-click a customer to open their recency and churn detail. Add a Back button on both drill-through pages.
+4. Enable visual cross-filtering for the three pages and keep the Month, Country, and Customer Segment filters when drilling through. Confirm those interactions after building the PBIX; they are specifications only until tested in Power BI Desktop.
 
 ---
 

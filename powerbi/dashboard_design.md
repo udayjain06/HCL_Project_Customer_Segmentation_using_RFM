@@ -68,3 +68,11 @@
 | Top-Right | Clustered Bar Chart | Y-axis: `customer_segments[CustomerSegment]`; Legend: `customer_segments[ChurnStatus]`; X-axis: `[Total Customers]` | Shows where At-Risk (`60-90d`) and Inactive (`>90d`) customers sit across RFM segments |
 | Bottom-Left | Bar Chart / Card | Y-axis: `customer_segments[ChurnStatus]`; X-axis: `[Customer Lifetime Revenue (RFM)]` | Compares Active revenue vs. At-Risk revenue vs. Inactive historical revenue |
 | Bottom-Right | Actionable Win-Back Table | Columns: `CustomerID`, `Country`, `CustomerSegment`, `Recency`, `Frequency`, `Monetary` (Visual filter: `ChurnStatus = "At Risk"` sorted descending by `Monetary`) | Ready-to-export retention outreach list for 60–90 day At-Risk buyers |
+
+
+## Drill-through and Drill-Down Specification
+
+- Monthly trend hierarchy: `Year > Quarter > MonthLabel`, sorted by month start.
+- Executive Overview segment visual drills through to Customer Segmentation with `CustomerSegment` preserved.
+- Customer table drills through to Churn Intelligence with `CustomerID` preserved.
+- Add Back buttons and preserve Month, Country, and Customer Segment filters. These interactions require validation in the actual PBIX.

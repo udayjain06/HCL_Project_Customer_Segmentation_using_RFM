@@ -139,3 +139,41 @@ WHERE
     country_rank <= 10
 ORDER BY
     country_rank ASC;
+
+
+-- -----------------------------------------------------------------------------
+-- Query 6: One-Order Customers
+-- Demonstrates: filtered customer-level analysis and joins
+-- -----------------------------------------------------------------------------
+SELECT
+    r.customer_id,
+    r.country,
+    r.first_purchase_date,
+    r.last_purchase_date,
+    r.monetary AS lifetime_revenue,
+    s.customer_segment,
+    s.churn_status
+FROM CUSTOMER_RFM r
+JOIN CUSTOMER_SEGMENTS s
+    ON s.customer_id = r.customer_id
+WHERE r.frequency = 1
+ORDER BY r.monetary DESC, r.customer_id;
+
+-- -----------------------------------------------------------------------------
+-- Query 7: Customer RFM Scores and Segment Assignment
+-- Demonstrates: RFM score inspection across all eligible customers
+-- -----------------------------------------------------------------------------
+SELECT
+    customer_id,
+    country,
+    recency,
+    frequency,
+    monetary,
+    r_score,
+    f_score,
+    m_score,
+    rfm_score,
+    rfm_total,
+    customer_segment
+FROM VW_RFM_CUSTOMER_360
+ORDER BY rfm_total DESC, monetary DESC, customer_id;
