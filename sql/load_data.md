@@ -13,11 +13,15 @@ These SQL*Loader control files map the three generated CSV exports to the Oracle
 ```powershell
 Set-Location D:\HCL_Project
 sqlplus username@//hostname:1521/service_name @sql/schema.sql
-sqlldr username@//hostname:1521/service_name control=sql/customer_rfm.ctl log=customer_rfm_load.log
-sqlldr username@//hostname:1521/service_name control=sql/customer_segments.ctl log=customer_segments_load.log
-sqlldr username@//hostname:1521/service_name control=sql/customer_transactions.ctl log=customer_transactions_load.log
+sqlldr username@//hostname:1521/service_name control=sql/customer_rfm.ctl log=customer_rfm_load.log bad=customer_rfm.bad
+sqlldr username@//hostname:1521/service_name control=sql/customer_segments.ctl log=customer_segments_load.log bad=customer_segments.bad
+sqlldr username@//hostname:1521/service_name control=sql/customer_transactions.ctl log=customer_transactions_load.log bad=customer_transactions.bad
 sqlplus username@//hostname:1521/service_name @sql/analytics_views.sql
+sqlplus username@//hostname:1521/service_name @sql/customer_analysis.sql
+sqlplus username@//hostname:1521/service_name @sql/churn_analysis.sql
 ```
+
+Review each SQL*Loader log for loaded and rejected row totals and inspect any generated `.bad` file before continuing. The analytical scripts above must run after the views are created because customer analysis Query 7 reads `VW_RFM_CUSTOMER_360`.
 
 Oracle prompts for the password. Do not put credentials in the control files or command history. The controls use `APPEND`; clear the three target tables in child-to-parent order before a full reload (`CUSTOMER_TRANSACTIONS`, `CUSTOMER_SEGMENTS`, `CUSTOMER_RFM`). The DDL is intended for a clean schema; the optional drop statements at its top are commented out.
 

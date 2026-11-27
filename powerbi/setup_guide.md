@@ -50,7 +50,7 @@ python churn_analysis.py
    - `customer_segments[CustomerID]` **(1)** → `cleaned_transactions[CustomerID]` **(*)**
    - `DimMonth[MonthStartDate]` **(1)** → `cleaned_transactions[OrderMonth]` **(*)**
    - `DimMonth[MonthStartDate]` **(1)** → `monthly_customer_analysis[MonthStartDate]` **(*)**
-3. The Country and Customer Segment slicers filter customer and transaction visuals. The monthly summary is pre-aggregated without those fields, so those slicers do not change its values; its month slicer does.
+3. Build the Executive Overview and Churn Intelligence monthly trend from `cleaned_transactions` using `DimMonth[MonthStartDate]`, `[Total Revenue]`, and `[Active Purchasing Customers (Period)]`; this lets Month, Country, and Customer Segment slicers filter the trend. The optional `monthly_customer_analysis` table is pre-aggregated, so Country and Segment do not filter it. It contains monthly purchasing activity, not historical inactivity-status snapshots.
 
 ---
 

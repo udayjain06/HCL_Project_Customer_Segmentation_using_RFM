@@ -178,7 +178,7 @@ In this snapshot, `1,087` Champions contribute `65.68%` of revenue. `513` custom
 
 ### Oracle SQL
 
-The Oracle 12c+ package contains table DDL, SQL*Loader controls, analytical views, and twelve SQL queries. Follow [`sql/load_data.md`](sql/load_data.md) from a clean schema. Oracle Database and SQL*Plus/SQL*Loader are not available in the build environment, so SQL execution and result reconciliation in Oracle are **not executed**.
+The Oracle 12c+ package contains table DDL, SQL*Loader controls, analytical views, and twelve SQL queries. Follow [`sql/load_data.md`](sql/load_data.md) from a clean schema. Oracle Database and SQL*Plus/SQL*Loader are not available in the build environment, so SQL execution and result reconciliation in Oracle are **not executed**. The current environment checks and unexecuted status are recorded in [Oracle execution report](documentation/oracle_execution_report.md).
 
 ### Power BI
 
