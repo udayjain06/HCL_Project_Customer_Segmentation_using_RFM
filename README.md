@@ -1,4 +1,6 @@
-# Customer Segmentation using RFM
+# HCL_Project_Customer_Segmentation_using_RFM
+
+**Project Title:** Customer Segmentation using RFM
 
 **Project Number:** 1
 **Domain:** Retail & E-Commerce Analytics
